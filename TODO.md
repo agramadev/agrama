@@ -56,7 +56,7 @@
 - [x] Implement node CRUD operations (P1, E2, SPECS.md §3)
 - [x] Implement edge operations with ziplist encoding for O(1) push/pop (P1, E2, SPECS.md §3.2)
 - [x] **Implement Valkey pipelines**: use `MULTI/EXEC` for batch edge inserts to hit 10k ops/s target (P1, E2, SPECS.md §12)
-- [ ] Add time-travel query support for historical node states (P2, E2, SPECS.md §5.1)
+- [x] Add time-travel query support for historical node states (P2, E2, SPECS.md §5.1)
 
 ### Phase 4: Vector Search Implementation
 
@@ -85,21 +85,21 @@
 
 ### Phase 6: Docker Compose & Deployment
 
-- [ ] Write `docker-compose.yml` with services (valkey, faiss, ollama, agramad) and ports (P1, E1, SPECS.md §6)
-- [ ] Add healthcheck for valkey (`valkey-cli ping`) (P1, E1, SPECS.md §6)
-- [ ] Configure service dependencies to ensure proper startup order (P1, E1, SPECS.md §6)
-- [ ] Configure environment variables for agramad: `VALKEY_URL`, `FAISS_HOST`, `OLLAMA_URL` (P1, E1, SPECS.md §6)
-- [ ] Create Dockerfile for agramad service (P1, E1, SPECS.md §6)
-- [ ] Add volume for Ollama models (P1, E1, SPECS.md §6)
-- [ ] Create seed script to load sample nodes (P2, E2, SPECS.md §11)
+- [x] Write `docker-compose.yml` with services (valkey, faiss, ollama, agramad) and ports (P1, E1, SPECS.md §6)
+- [x] Add healthcheck for valkey (`valkey-cli ping`) (P1, E1, SPECS.md §6)
+- [x] Configure service dependencies to ensure proper startup order (P1, E1, SPECS.md §6)
+- [x] Configure environment variables for agramad: `VALKEY_URL`, `FAISS_HOST`, `OLLAMA_URL` (P1, E1, SPECS.md §6)
+- [x] Create Dockerfile for agramad service (P1, E1, SPECS.md §6)
+- [x] Add volume for Ollama models (P1, E1, SPECS.md §6)
+- [x] Create seed script to load sample nodes (P2, E2, SPECS.md §11)
 
 ### Phase 7: Testing & Benchmarking Framework
 
-- [ ] Set up pytest with Hypothesis for property-based testing (P1, E1, SPECS.md §7.1)
-- [ ] Configure pytest-benchmark for autosave and performance compare (P1, E1, SPECS.md §7.2)
-- [ ] Create benchmark comparison script (P1, E1, SPECS.md §7.2)
+- [x] Set up pytest with Hypothesis for property-based testing (P1, E1, SPECS.md §7.1)
+- [x] Configure pytest-benchmark for autosave and performance compare (P1, E1, SPECS.md §7.2)
+- [x] Create benchmark comparison script (P1, E1, SPECS.md §7.2)
 - [ ] Enforce performance gate: fail CI if p99 latency >1ms or mean regresses >10% (P1, E2, SPECS.md §7.2)
-- [ ] Add k6 load test script for 50 VUs over 1 minute (P2, E1, SPECS.md §7.3)
+- [x] Add k6 load test script for 50 VUs over 1 minute (P2, E1, SPECS.md §7.3)
 - [ ] Create benchmark documentation with baseline results (P2, E1, SPECS.md §12)
 
 ### Phase 8: Summarisation Worker
@@ -107,10 +107,10 @@
 - [x] Create functional spec in `agrama/summariser/SPEC.md` (P1, E1, SPECS.md §8)
 - [ ] Write tests for summarisation flow (P1, E1, SPECS.md §8)
 - [x] Implement Ollama client wrapper (P1, E1, SPECS.md §8)
-- [ ] Implement DFS algorithm to gather all Interaction nodes under root_uuid (P1, E2, SPECS.md §8)
-- [ ] Implement text chunking to ≤8k tokens (P1, E1, SPECS.md §8)
-- [ ] Implement Ollama `/api/generate` call with system prompt (P1, E1, SPECS.md §8)
-- [ ] Store generated summary as a new SummaryNode with "summarises" edge (P1, E1, SPECS.md §8)
+- [x] Implement DFS algorithm to gather all Interaction nodes under root_uuid (P1, E2, SPECS.md §8)
+- [x] Implement text chunking to ≤8k tokens (P1, E1, SPECS.md §8)
+- [x] Implement Ollama `/api/generate` call with system prompt (P1, E1, SPECS.md §8)
+- [x] Store generated summary as a new SummaryNode with "summarises" edge (P1, E1, SPECS.md §8)
 - [ ] Add benchmarks for summarisation performance (P2, E1, SPECS.md §7.2)
 
 ### Phase 9: TUI Implementation
@@ -138,7 +138,7 @@
 
 ### Phase 11: Local Development Experience
 
-- [ ] Document local development commands in README.md (P2, E1, SPECS.md §11)
+- [x] Document local development commands in README.md (P2, E1, SPECS.md §11)
   - `make dev` - spin up containers
   - `make seed` - load sample data
   - `agrama tui` - open Textual UI
