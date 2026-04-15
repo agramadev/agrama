@@ -47,9 +47,7 @@ class ValkeyClient:
         key = make_node_key(uuid)
         return self.client.get(key)
 
-    def set_node(
-        self, uuid: str, data: bytes, store_history: bool = True
-    ) -> bool:
+    def set_node(self, uuid: str, data: bytes, store_history: bool = True) -> bool:
         """Set a node by UUID.
 
         Args:
@@ -112,9 +110,7 @@ class ValkeyClient:
         key = make_edge_key(src, edge_type, direction)
         return bool(self.client.rpush(key, dst))
 
-    def add_edges_batch(
-        self, edges: List[tuple], bidirectional: bool = True
-    ) -> bool:
+    def add_edges_batch(self, edges: List[tuple], bidirectional: bool = True) -> bool:
         """Add multiple edges in a batch.
 
         Args:
@@ -146,9 +142,7 @@ class ValkeyClient:
         # Check if all operations were successful
         return all(result > 0 for result in results)
 
-    def get_edges(
-        self, uuid: str, edge_type: str, direction: str = "out"
-    ) -> List[str]:
+    def get_edges(self, uuid: str, edge_type: str, direction: str = "out") -> List[str]:
         """Get edges for a node.
 
         Args:
@@ -208,6 +202,4 @@ class ValkeyClient:
 
         keys = [make_vector_key(vec_id) for vec_id in vec_ids]
         results = self.client.mget(keys)
-        return [
-            result.decode("utf-8") if result else None for result in results
-        ]
+        return [result.decode("utf-8") if result else None for result in results]

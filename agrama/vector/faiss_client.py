@@ -17,11 +17,12 @@ class FaissClient:
 
         Args:
             dimension: The dimension of the vectors.
-            host: The Faiss host. If not provided, uses the FAISS_HOST environment variable.
+            host: The Faiss host. If not provided, uses the FAISS_HOST env var.
         """
         self.dimension = dimension
         self.host = host or os.environ.get("FAISS_HOST", "localhost")
-        self.index = faiss.IndexFlatIP(dimension)  # Inner product for cosine similarity
+        # Inner product for cosine similarity
+        self.index = faiss.IndexFlatIP(dimension)
         self.index_id_map = faiss.IndexIDMap(self.index)
 
     def add(self, embedding: List[float], vec_id: Optional[int] = None) -> int:
@@ -29,7 +30,8 @@ class FaissClient:
 
         Args:
             embedding: The vector to add.
-            vec_id: The ID to assign to the vector. If not provided, a random ID is generated.
+            vec_id: The ID to assign to the vector. If not provided, a
+                random ID is generated.
 
         Returns:
             The ID assigned to the vector.
@@ -42,7 +44,8 @@ class FaissClient:
         embedding_np = np.array([embedding], dtype=np.float32)
 
         # Add the vector to the index
-        self.index_id_map.add_with_ids(embedding_np, np.array([vec_id], dtype=np.int64))
+        vec_id_array = np.array([vec_id], dtype=np.int64)
+        self.index_id_map.add_with_ids(embedding_np, vec_id_array)
 
         return vec_id
 

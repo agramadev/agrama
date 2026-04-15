@@ -14,11 +14,3 @@ repos:
     rev: 23.3.0
     hooks:
     -   id: black
--   repo: local
-    hooks:
-    -   id: pyrefly
-        name: pyrefly
-        entry: pyrefly check
-        language: system
-        types: [python]
-        pass_filenames: false

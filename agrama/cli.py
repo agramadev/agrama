@@ -14,7 +14,7 @@ def main(args: Optional[List[str]] = None) -> int:
         args = sys.argv[1:]
 
     parser = argparse.ArgumentParser(
-        description="Agrama - A local micro-stack for knowledge management and retrieval"
+        description="Agrama - A local micro-stack for knowledge management"
     )
     subparsers = parser.add_subparsers(dest="command", help="Command to run")
 
@@ -68,7 +68,8 @@ def run_api(host: str, port: int) -> int:
         return 0
     except ImportError:
         print(
-            "Error: API server not available. Make sure fastapi and uvicorn are installed."
+            "Error: API server not available. "
+            "Make sure fastapi and uvicorn are installed."
         )
         return 1
 

@@ -14,14 +14,18 @@ class OllamaClient:
         """Initialize the Ollama client.
 
         Args:
-            url: The Ollama URL. If not provided, uses the OLLAMA_URL environment variable.
+            url: The Ollama URL. If not provided, uses the OLLAMA_URL env var.
             model: The model to use for summarisation.
         """
-        self.url = url or os.environ.get("OLLAMA_URL", "http://localhost:11434")
+        default_url = "http://localhost:11434"
+        self.url = url or os.environ.get("OLLAMA_URL", default_url)
         self.model = model
 
     async def generate(
-        self, prompt: str, system_prompt: Optional[str] = None, stream: bool = False
+        self,
+        prompt: str,
+        system_prompt: Optional[str] = None,
+        stream: bool = False,
     ) -> Dict[str, Any]:
         """Generate text using Ollama.
 
@@ -92,10 +96,14 @@ class OllamaClient:
             The summarised text.
         """
         # Truncate the text if it's too long
-        if len(text) > max_tokens * 4:  # Rough estimate of 4 characters per token
+        # Rough estimate of 4 characters per token
+        if len(text) > max_tokens * 4:
             text = text[: max_tokens * 4]
 
-        system_prompt = "Summarise the following text for future retrieval. Be concise but comprehensive."
+        system_prompt = (
+            "Summarise the following text for future retrieval. "
+            "Be concise but comprehensive."
+        )
 
         response = await self.generate(text, system_prompt=system_prompt)
 
